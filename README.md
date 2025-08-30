@@ -15,12 +15,12 @@ A production-ready, AI-powered content moderation API built with FastAPI, featur
 
 ## 🛠️ Tech Stack
 
-- **Backend Framework**: FastAPI 0.104.1
-- **Database**: PostgreSQL 15 with SQLAlchemy 2.0 (async)
-- **Task Queue**: Celery 5.3.4 with Redis 7
-- **Migrations**: Alembic 1.12.1
-- **AI Services**: OpenAI GPT-4 Vision / Google Gemini Pro Vision
-- **Notifications**: Slack SDK, Brevo API
+- **Backend Framework**: FastAPI 
+- **Database**: PostgreSQL with SQLAlchemy (async)
+- **Task Queue**: Celery with Redis 
+- **Migrations**: Alembic 
+- **AI Services**: OpenAI GPT-4 / Google Gemini 1.5
+- **Notifications**: Slack SDK, Brevo (Sendinblue) SDK
 - **Containerization**: Docker & Docker Compose
 - **Python Version**: 3.11+
 
@@ -28,27 +28,25 @@ A production-ready, AI-powered content moderation API built with FastAPI, featur
 
 ```
 smart-content-moderator/
+├── alembic/              # Database migration configuration
+│   └── versions/         # Migration scripts
 ├── app/
 │   ├── core/
-│   │   └── config.py          # Pydantic settings and configuration
+│   │   └── config.py     # Pydantic settings and configuration
 │   ├── db/
-│   │   └── database.py        # Database connection and session management
+│   │   └── database.py   # Database connection and session management
 │   ├── routers/
-│   │   ├── moderation.py      # Content moderation endpoints
-│   │   └── analytics.py       # Analytics and reporting endpoints
-│   ├── __init__.py
-│   ├── main.py                # FastAPI application entry point
-│   ├── models.py              # SQLAlchemy ORM models
-│   ├── schemas.py             # Pydantic request/response models
-│   ├── services.py            # Business logic and external integrations
-│   └── tasks.py               # Celery background tasks
-├── alembic/                   # Database migration configuration
-├── celery_worker.py           # Celery worker configuration
-├── docker-compose.yml         # Multi-service orchestration
-├── Dockerfile                 # Application containerization
-├── requirements.txt           # Python dependencies
-├── env.example                # Environment variables template
-└── README.md                  # This file
+│   │   └── moderation.py # API endpoints
+│   ├── main.py           # FastAPI application entry point
+│   ├── models.py         # SQLAlchemy ORM models
+│   ├── schemas.py        # Pydantic request/response models
+│   ├── services.py       # Business logic and external API integrations
+│   └── tasks.py          # Celery background tasks
+├── docker-compose.yml    # Multi-service orchestration
+├── Dockerfile            # Application containerization
+├── requirements.txt      # Python dependencies
+├── .env.example          # Environment variables template
+└── README.md             # This file
 ```
 
 ## 🚀 Quick Start
@@ -215,10 +213,10 @@ curl "http://localhost:8000/api/v1/analytics/summary?user_email=user@example.com
 Choose between OpenAI and Google Gemini by setting `AI_SERVICE` in your `.env` file:
 
 ```bash
-# For OpenAI (default)
+# For OpenAI 
 AI_SERVICE=openai
 
-# For Google Gemini
+# For Google Gemini (default)
 AI_SERVICE=gemini
 ```
 
